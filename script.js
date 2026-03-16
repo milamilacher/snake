@@ -14,6 +14,7 @@ let gameInterval = null;
 let isGameOver = true; // Empezamos en "true" para que no corra sola
 let isPaused = false;
 let isMuted = true; // El sonido empieza activado
+let nextDirection = { dx: 1, dy: 0 };
 
 // --- Sistema de Sonido Mágico ---
 let audioCtx;
@@ -97,9 +98,12 @@ function startGame() {
     // 2. Reiniciamos variables de juego
     score = 0;
     if (scoreElement) scoreElement.innerText = score;
-    snake = [{ x: 10, y: 10 }, { x: 9, y: 10 }, { x: 8, y: 10 }];
-    dx = 1; dy = 0;
-    nextDirection = { dx: 1, dy: 0 }; // Reiniciar también la memoria del joystick
+	
+	snake = [{ x: 10, y: 10 }, { x: 9, y: 10 }, { x: 8, y: 10 }];
+    dx = 1; 
+    dy = 0;
+    nextDirection = { dx: 1, dy: 0 }; // <--- AMBOS deben empezar igual	
+	
     isGameOver = false;
     isPaused = false;
     
@@ -164,33 +168,41 @@ function draw() {
 
 // --- Controles Actualizados ---
 document.addEventListener('keydown', (e) => {
-    // Si presiona Enter y el juego no ha empezado o terminó
-    if (e.code === 'Enter' && isGameOver) {
-        startGame();
-		return;		
-    }
-	
-    // Si presiona Enter y el juego no ha empezado o terminó
+    // Tecla S: Sonido
     if (e.key.toLowerCase() === 's') {
         toggleMute();
-		return;
+        return;
     }
-	
-    // Espacio para Pausa
+
+    // Tecla Enter: Empezar
+    if (e.key === 'Enter' && isGameOver) {
+        startGame();
+        return;
+    }
+
+    // Barra Espaciadora: Pausa
     if (e.code === 'Space' && !isGameOver) {
         e.preventDefault();
-		pauseGame();
-		return;
+        if (isPaused) resumeGame();
+        else pauseGame();
+        return;
     }
-    // Movimiento
-    if (changingDirection || isPaused) return;
-	
-    const LEFT = 37, UP = 38, RIGHT = 39, DOWN = 40;
-    if (e.keyCode === LEFT && dx !== 1) { dx = -1; dy = 0; changingDirection = true; }
-    if (e.keyCode === UP && dy !== 1) { dx = 0; dy = -1; changingDirection = true; }
-    if (e.keyCode === RIGHT && dx !== -1) { dx = 1; dy = 0; changingDirection = true; }
-    if (e.keyCode === DOWN && dy !== -1) { dx = 0; dy = 1; changingDirection = true; }
+
+    // --- FLECHAS DEL TECLADO ---
+    // Ahora guardamos la dirección en 'nextDirection' igual que el joystick
+    if (isPaused || isGameOver) return;
+
+    if (e.key === 'ArrowLeft' && dx !== 1) {
+        nextDirection = { dx: -1, dy: 0 };
+    } else if (e.key === 'ArrowUp' && dy !== 1) {
+        nextDirection = { dx: 0, dy: -1 };
+    } else if (e.key === 'ArrowRight' && dx !== -1) {
+        nextDirection = { dx: 1, dy: 0 };
+    } else if (e.key === 'ArrowDown' && dy !== -1) {
+        nextDirection = { dx: 0, dy: 1 };
+    }
 });
+
 
 // --- Funciones Auxiliares (Dibujo) ---
 function drawFood(x, y) {
@@ -263,10 +275,6 @@ function updateGamepad() {
         dx = 0; dy = 1; changingDirection = true;
     }
 }
-
-
-// Variable para guardar el siguiente movimiento "en memoria"
-let nextDirection = { dx: 1, dy: 0 };
 
 // REVISIÓN ULTRA RÁPIDA (Cada 5ms = 200 veces por segundo)
 setInterval(() => {
