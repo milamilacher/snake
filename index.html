@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Serpiente Arcoíris Mágica 🌈</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div class="game-area">
+		
+		<div class="controls-area">
+			<!-- puntuacion -->
+			<div id="scoreBoard">
+				🌟 Puntuación: <span id="score">0</span>
+			</div>
+
+			&nbsp;&nbsp;&nbsp;&nbsp;
+			
+			<!-- boton de sonido -->			
+			<button id="muteButton" onclick="toggleMute()">🔊 Sonido: ON</button>
+			
+			&nbsp;&nbsp;&nbsp;&nbsp;
+			
+			<!-- combo para cambiar velocidad de juego -->						
+			<label for="speedSelect">🚀 Velocidad:</label>
+			<select id="speedSelect">
+				<option value="600">🐢 Tortuga (Fácil)</option>
+				<option value="300" selected>🦄 Pony (Normal)</option>
+				<option value="150">🐆 Guepardo (Rápido!)</option>
+			</select>
+			
+		</div>
+		
+        <canvas id="gameCanvas" width="780" height="500"></canvas>
+		
+        <div id="gameOverMessage" class="hidden">
+            <h1>¡GAME OVER!</h1>
+            <p>¡Inténtalo de nuevo, Princesa!</p>
+            <button onclick="resetGame()">💖 Volver a Jugar</button>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

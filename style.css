@@ -1,0 +1,150 @@
+body {
+    background-color: #fce4ec; /* Rosa pastel muy suave */
+    font-family: 'Comic Sans MS', cursive, sans-serif; /* Fuente divertida y legible */
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    margin: 0;
+}
+
+.game-area {
+    display: flex;
+    flex-direction: column;
+    align-items: center; /* Centra todo el contenido */
+    width: 100%;
+    max-width: 780px; /* <--- ESTO DEBE SER IGUAL AL ANCHO DEL CANVAS */
+    margin: 20px auto;
+}
+
+#gameCanvas {
+    width: 100%; /* Ocupa el 100% de su contenedor (780px) */
+    height: auto; /* Mantiene la proporción definida en el HTML */
+
+    background-color: #e3f2fd; /* Azul cielo pastel */
+    border: 10px solid #b39ddb; /* Borde lila pastel */
+    border-radius: 20px; /* Bordes redondeados y suaves */
+    box-shadow: 0 0 20px rgba(179, 157, 219, 0.5); /* Brillo suave */
+    display: block;
+}
+
+#scoreBoard {
+    background-color: #fff8e1; /* Amarillo pastel suave */
+    color: #ce93d8; /* Lila oscuro para el texto */
+    font-size: 20px;
+    padding: 10px 20px;
+    border-radius: 50px;
+    margin-bottom: 14px;
+    display: inline-block;
+    border: 3px solid #ffe082;
+}
+
+#gameOverMessage {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    background-color: rgba(255, 255, 255, 0.95);
+    padding: 30px;
+    border-radius: 20px;
+    border: 5px solid #f48fb1; /* Rosa más intenso */
+    color: #d81b60;
+    box-shadow: 0 0 30px rgba(244, 143, 177, 0.7);
+}
+
+#gameOverMessage.hidden {
+    display: none;
+}
+
+#gameOverMessage h1 {
+    font-size: 40px;
+    margin-top: 0;
+}
+
+#gameOverMessage button {
+    background-color: #f48fb1; /* Rosa brillante */
+    color: white;
+    border: none;
+    padding: 15px 30px;
+    font-size: 20px;
+    border-radius: 50px;
+    cursor: pointer;
+    font-family: inherit;
+    transition: transform 0.1s;
+}
+
+#gameOverMessage button:hover {
+    background-color: #f06292;
+    transform: scale(1.05); /* Efecto de pulsar */
+}
+
+#muteButton {
+    background-color: #bbdefb; /* Azul pastel */
+    border: 3px solid #90caf9;
+    color: #1976d2;
+    padding: 8px 15px;
+    border-radius: 20px;
+    font-family: 'Comic Sans MS', cursive, sans-serif;
+    font-size: 14px;
+    cursor: pointer;
+    margin-bottom: 10px;
+    transition: all 0.2s;
+}
+
+#muteButton:hover {
+    background-color: #90caf9;
+    transform: scale(1.05);
+}
+
+#muteButton.muted {
+    background-color: #ef9a9a; /* Rojo pastel cuando está silenciado */
+    border-color: #e57373;
+    color: #c62828;
+}
+
+.controls-area {
+    background-color: #ffffff; /* Fondo blanco para que resalte */
+    border: 3px dashed #f48fb1; /* Borde punteado rosa */
+    border-radius: 15px;
+    padding: 10px 20px;
+    margin: 15px auto;
+    display: inline-block;
+	width: 730px;
+    align-items: center;
+    justify-content: center;
+    gap: 15px; /* Espacio entre el texto y el combo */
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.05);
+}
+
+.controls-area label {
+    width: 100%; /* Ocupa el 100% de su contenedor (780px) */
+    box-sizing: border-box; /* Importante para que el padding no sume ancho */
+    font-family: 'Comic Sans MS', cursive, sans-serif;
+    font-weight: bold;
+    color: #ad1457;
+    font-size: 16px;
+}
+
+/* Ajuste extra para el selector dentro del área */
+#speedSelect {
+    background-color: #fce4ec;
+    border: 2px solid #f06292;
+    border-radius: 8px;
+    padding: 5px 10px;
+    font-family: 'Comic Sans MS', cursive, sans-serif;
+    font-size: 14px;		
+    color: #880e4f;
+    font-size: 16px;
+    cursor: pointer;
+    outline: none;
+}
+
+#speedSelect:hover {
+    background-color: #f8bbd0;
+    border-color: #ec407a;
+}
+
+
+
+
+
